@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: url('bg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        width: 350px;
+    }
+
+    h1 {
+        color: #ff4b6e;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    img {
+        width: 200px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .button-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff4b6e;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        background-color: #ff2e58;
+    }
+
+    #noBtn {
+        background-color: #dd0000;
+        color: rgb(236, 162, 162);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will You Be My Valentine?</h1>
+    <p>"Mahal Kita Kahit Lagi Mo Ako Inaaway! 🦖"</p>
+
+    <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3E3cHJtcXEwemRrbm02bzV6Zjd6NTBxNnJqaGZ4dnZxMDFpcWNhbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wmbWfWe6APqtPW81Wx/giphy.gif" alt="Valentine GIF">
+
+    <div class="button-container">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 😡</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    noBtn.addEventListener("click", function() {
+        const maxX = window.innerWidth - noBtn.offsetWidth;
+        const maxY = window.innerHeight - noBtn.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    });
+
+    yesBtn.addEventListener("click", function() {
+        window.location.href = "Together.html";
+    });
+</script>
+
+</body>
+</html>
